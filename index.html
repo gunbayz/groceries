@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Groceries" />
+<link rel="manifest" href="manifest.webmanifest" />
+
+<!-- favicons -->
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+
+<!-- home screen -->
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120.png" />
+<link rel="stylesheet" href="styles.css" />
+<title>Groceries</title>
+</head>
+<body>
+
+<div id="app">
+  <!-- ============ MAIN LIST ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-row">
+      <button class="nav-btn" id="settings-btn" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6 1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <div class="nav-title-small">Groceries</div>
+      <button class="nav-btn" id="more-btn" aria-label="More">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+      </button>
+    </div>
+    <div class="nav-large">
+      <h1>Groceries</h1>
+      <p class="nav-sub" id="nav-sub">Nothing on the list</p>
+    </div>
+  </header>
+
+  <main id="scroll">
+    <div class="list-wrap">
+      <ul class="list" id="list"></ul>
+      <div class="empty" id="empty">
+        <div class="empty-emoji">🧺</div>
+        <div class="empty-title">List is empty</div>
+        <div class="empty-sub">Tap <b>Browse</b> to add groceries</div>
+      </div>
+    </div>
+
+    <div class="done-section" id="done-section" hidden>
+      <button class="done-header" id="done-toggle">
+        <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <span id="done-count">0 Completed</span>
+        <span class="spacer"></span>
+        <span class="clear-link" id="clear-done">Clear</span>
+      </button>
+      <ul class="list done-list" id="done-list"></ul>
+    </div>
+    <div class="scroll-pad"></div>
+  </main>
+
+  <div class="toolbar" id="toolbar">
+    <button class="tb-btn primary" id="browse-btn">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Browse</span>
+    </button>
+    <button class="tb-btn ghost" id="quick-btn">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Quick add</span>
+    </button>
+    <button class="tb-btn ghost danger" id="finish-btn" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span>Done shopping</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============ SHEET SCAFFOLD ============ -->
+<div class="scrim" id="scrim"></div>
+
+<!-- Browse catalog sheet -->
+<section class="sheet" id="sheet-browse" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="grabber-zone"><div class="grabber"></div></div>
+  <div class="sheet-nav">
+    <button class="sheet-nav-btn" id="browse-edit">Edit</button>
+    <div class="sheet-title">Add Groceries</div>
+    <button class="sheet-nav-btn strong" id="browse-close">Done</button>
+  </div>
+  <div class="search-bar">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="search" type="search" placeholder="Search groceries" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" />
+      <button class="search-clear" id="search-clear" hidden aria-label="Clear">✕</button>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="sheet-body" id="browse-body"></div>
+  <div class="sheet-footer" id="browse-footer">
+    <button class="add-cta" id="add-selected" disabled>
+      <span id="add-cta-label">Select items</span>
+    </button>
+  </div>
+</section>
+
+<!-- Quick add sheet -->
+<section class="sheet sheet-short" id="sheet-quick" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="grabber-zone"><div class="grabber"></div></div>
+  <div class="sheet-nav">
+    <button class="sheet-nav-btn" data-close-sheet>Cancel</button>
+    <div class="sheet-title">Quick Add</div>
+    <button class="sheet-nav-btn strong" id="quick-save">Add</button>
+  </div>
+  <div class="sheet-body pad">
+    <p class="hint">One item per line. Add an emoji if you like — otherwise we'll guess one.</p>
+    <textarea id="quick-text" class="ta" rows="7" placeholder="🥛 Milk&#10;Bananas&#10;Coffee beans" autocapitalize="sentences"></textarea>
+  </div>
+</section>
+
+<!-- Item editor sheet -->
+<section class="sheet sheet-short" id="sheet-edit" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="grabber-zone"><div class="grabber"></div></div>
+  <div class="sheet-nav">
+    <button class="sheet-nav-btn" data-close-sheet>Cancel</button>
+    <div class="sheet-title" id="edit-title">Edit Item</div>
+    <button class="sheet-nav-btn strong" id="edit-save">Save</button>
+  </div>
+  <div class="sheet-body pad">
+    <div class="field-group">
+      <label class="field">
+        <span class="field-label">Emoji</span>
+        <input id="edit-emoji" class="field-input emoji-input" maxlength="4" />
+      </label>
+      <label class="field">
+        <span class="field-label">Name</span>
+        <input id="edit-name" class="field-input" placeholder="Item name" autocapitalize="words" />
+      </label>
+      <label class="field" id="edit-note-field">
+        <span class="field-label">Note</span>
+        <input id="edit-note" class="field-input" placeholder="2 × large, ripe…" autocapitalize="sentences" />
+      </label>
+    </div>
+    <div class="emoji-picker" id="emoji-picker"></div>
+    <button class="destructive-row" id="edit-delete">Delete Item</button>
+  </div>
+</section>
+
+<!-- Settings sheet -->
+<section class="sheet" id="sheet-settings" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="grabber-zone"><div class="grabber"></div></div>
+  <div class="sheet-nav">
+    <button class="sheet-nav-btn" data-close-sheet>Close</button>
+    <div class="sheet-title">Settings</div>
+    <button class="sheet-nav-btn strong" id="settings-save">Save</button>
+  </div>
+  <div class="sheet-body pad">
+    <div class="sync-status" id="sync-status">
+      <span class="dot" id="sync-dot"></span>
+      <span id="sync-text">Local only — this device</span>
+    </div>
+
+    <p class="section-label">iCloud-style sync (Supabase)</p>
+    <div class="field-group">
+      <label class="field">
+        <span class="field-label">Project URL</span>
+        <input id="sb-url" class="field-input mono" placeholder="https://xxxx.supabase.co" autocapitalize="off" autocorrect="off" spellcheck="false" />
+      </label>
+      <label class="field">
+        <span class="field-label">Anon key</span>
+        <input id="sb-key" class="field-input mono" placeholder="eyJhbGciOi…" autocapitalize="off" autocorrect="off" spellcheck="false" />
+      </label>
+      <label class="field">
+        <span class="field-label">Room code</span>
+        <input id="sb-room" class="field-input mono" placeholder="kitchen-7421" autocapitalize="off" autocorrect="off" spellcheck="false" />
+      </label>
+    </div>
+    <p class="hint">Enter the same room code on every device to keep them in sync. Keys stay on your device — they're never committed to the repo.</p>
+    <button class="plain-row" id="sb-disconnect">Turn Off Sync</button>
+
+    <p class="section-label">Catalog</p>
+    <button class="plain-row" id="reset-catalog">Reset Catalog to Default</button>
+    <button class="plain-row" id="export-data">Export Data (JSON)</button>
+    <p class="version">Groceries · v1.0</p>
+  </div>
+</section>
+
+<!-- Action sheet (…) -->
+<section class="sheet sheet-tiny" id="sheet-more" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="grabber-zone"><div class="grabber"></div></div>
+  <div class="sheet-body pad">
+    <button class="plain-row" id="act-uncheck">Uncheck All</button>
+    <button class="plain-row" id="act-sort">Sort by Category</button>
+    <button class="plain-row danger" id="act-clear-all">Clear Entire List</button>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
